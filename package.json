@@ -1,0 +1,80 @@
+{
+  "name": "coinrecover",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline-first multilingual cryptocurrency wallet recovery desktop studio powered by BTCRecover",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "check:i18n": "node scripts/check_i18n.mjs",
+    "prebuild:clean": "node scripts/prebuild-clean.mjs",
+    "electron": "electron .",
+    "dev:electron": "npm run build && electron .",
+    "build:electron": "npm run build && electron-builder --win --x64",
+    "package:electron": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0",
+    "@tauri-apps/plugin-dialog": "^2.2.0",
+    "@tauri-apps/plugin-fs": "^2.2.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "37.3.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  },
+  "build": {
+    "appId": "org.coinrecover.studio",
+    "productName": "CoinRecover",
+    "directories": {
+      "output": "release-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist",
+        "to": "app-dist",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "python_backend",
+        "to": "python_backend",
+        "filter": ["**/*", "!**/__pycache__/**", "!**/*.pyc", "!**/*.log", "!**/data/**"]
+      },
+      {
+        "from": "engine/btcrecover",
+        "to": "engine/btcrecover",
+        "filter": ["**/*", "!**/.git/**", "!**/__pycache__/**", "!**/*.pyc", "!**/*.log", "!**/benchmark-results/**"]
+      }
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "src-tauri/icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CoinRecover"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+Detected supplied address types: BIP44 (P2PKH)
+All configured derivation paths match the supplied address types.
+Using the 'en' wordlist.
+Initial seed guess has a valid checksum (6.2% chance).
+2026-12-11 10:19:24 : Phase 1/1: up to 0 mistakes, excluding entirely different seed words.
+Wallet Type: btcrseed.wallets.WalletBIP39
+Crypto backend: coincurve
+Skipping pre-start benchmark; progress estimates may be less accurate.
+Duplicate Check Level: 1 , Add --no-dupchecks up to 4 times fully disable duplicate checking
+
+2026-12-11 10:19:24 : Using 16 worker threads
+Will try 1 passwords, ETA 1 seconds ...
+Duplicate Check Level: 1 , Add --no-dupchecks up to 4 times fully disable duplicate checking
+
+2026-12-11 10:19:25 : Search Complete
+ Seed not found, sorry...
