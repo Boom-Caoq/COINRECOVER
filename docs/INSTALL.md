@@ -148,6 +148,8 @@ vite ^6.1.0
 
 ## 5. Windows 从源码构建与运行
 
+> 只运行 `release-electron/win-unpacked/CoinRecover.exe`。`src-tauri/target/release/coinrecover.exe`、`.qa-install/coinrecover.exe` 与旧 NSIS 安装包是早期 Tauri 测试产物，可能卡在“正在启动本地服务”。`start-app.ps1` 与 `start-desktop.ps1` 已改为启动 Electron 版。
+
 ```powershell
 # 1. 安装 Node 依赖
 npm ci
@@ -173,8 +175,8 @@ npm run build:electron
 运行产物：
 
 - `release-electron/win-unpacked/CoinRecover.exe`：已实测可运行
-- `release-electron/CoinRecover Setup 0.1.0.exe`：NSIS 安装包
-- `release-electron/CoinRecover 0.1.0.exe`：portable 单文件
+- `release-electron/CoinRecover Setup 0.1.0.exe`：NSIS 安装包目标；本次构建因资源下载停滞未稳定产出
+- `release-electron/CoinRecover 0.1.0.exe`：portable 单文件目标；本次构建因资源下载停滞未稳定产出
 
 electron-builder 构建 NSIS/portable 时需要下载其自身的 7zip/NSIS 资源；若构建环境网络受限，可直接使用 `win-unpacked` 目录中的 exe。
 

@@ -41,6 +41,8 @@ CoinRecover 是成熟开源引擎 [`3rdIteration/btcrecover`](engine/btcrecover)
 3. 程序会自动在 `127.0.0.1:18420` 启动 Python 后端，并在本地静态端口 `18431` 加载界面。
 4. 用户数据仅写入 `%APPDATA%\coinrecover\data`，日志写入 `%APPDATA%\coinrecover\logs`。
 
+> 只使用 `release-electron/win-unpacked/CoinRecover.exe`。不要双击 `src-tauri/target/release/coinrecover.exe`、`.qa-install/coinrecover.exe` 或旧 Tauri NSIS 安装包；它们是早期测试产物，可能一直停在“正在启动本地服务”。桌面和开始菜单快捷方式现已指向 Electron 版。
+
 打包命令：
 
 ```powershell
@@ -50,9 +52,9 @@ npm run build:electron
 
 产物位置：
 
-- 可执行目录：`release-electron/win-unpacked/CoinRecover.exe`
-- NSIS 安装包：`release-electron/CoinRecover Setup 0.1.0.exe`（构建环境需可访问 electron-builder 资源下载源）
-- Portable 单文件：`release-electron/CoinRecover 0.1.0.exe`（同上）
+- 当前已验证可运行：`release-electron/win-unpacked/CoinRecover.exe`
+- NSIS 安装包目标：`release-electron/CoinRecover Setup 0.1.0.exe`（需可访问 electron-builder 资源下载源；本次构建未稳定产出）
+- Portable 单文件目标：`release-electron/CoinRecover 0.1.0.exe`（同上；本次构建未稳定产出）
 
 ### 从源码开发运行
 
